@@ -16,17 +16,13 @@ const store = useStore();
   <header>
     <h1>{{ title }}</h1>
     <n-space vertical>
-      <n-space class="header-actions" :wrap-item="false" wrap="wrap" justify="center">
-        <n-space>
-          <HelpButton/>
-          <TextHandlerConfig/>
-        </n-space>
-        <n-space>
-          <ThemeConfig/>
-          <UpdateLogDisplayUnit v-model:show="store.showUpdateLog"/>
-        </n-space>
+      <n-space class="header-actions" :wrap-item="false" wrap="wrap" justify="center" align="center">
+        <HelpButton/>
+        <TextHandlerConfig/>
+        <ThemeConfig/>
+        <UpdateLogDisplayUnit v-model:show="store.showUpdateLog"/>
+        <AdditionalConfig/>
       </n-space>
-      <AdditionalConfig/>
       <SelectionReplace/>
     </n-space>
   </header>

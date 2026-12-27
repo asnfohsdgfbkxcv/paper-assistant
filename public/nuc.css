@@ -29,18 +29,13 @@ body #app main{max-width:var(--n-max);margin:var(--n-gutter) auto;padding-inline
   .article-copy-tool .editor-field{--n-edit:var(--n-edit-stack)}
   #app .article-copy-tool header{padding:var(--n-2);margin-bottom:var(--n-2);gap:var(--n-2)}
   #app .article-copy-tool header>.n-space{width:100%;gap:var(--n-2)!important}
-  #app .article-copy-tool header :is(.header-actions,.editor-settings){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--n-2)!important;width:100%}
-  #app .article-copy-tool header :is(.header-actions,.editor-settings)>.n-space{display:contents!important}
-  #app .article-copy-tool header :is(.header-actions,.editor-settings) .n-button{width:100%}
-  #app .article-copy-tool header :is(.header-actions,.editor-settings) .n-badge{width:100%}
+  #app .article-copy-tool header .header-actions{justify-content:center}
   #app :is(.input-func-buttons,.output-func-buttons) .n-space{gap:var(--n-2)!important}
 }
-@media(min-width:480px) and (max-width:839px){
-  #app .article-copy-tool header .header-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
-@media(min-width:600px) and (max-width:839px){
-  #app .article-copy-tool header :is(.header-actions,.editor-settings){grid-template-columns:repeat(4,minmax(0,1fr))}
-}
+#app .article-copy-tool header>.n-space{min-width:0;max-width:100%}
+#app .article-copy-tool header .header-actions{display:flex!important;flex-wrap:wrap!important;justify-content:center;align-items:center;gap:var(--n-2)!important;max-width:100%}
+#app .article-copy-tool header .editor-settings{display:contents!important}
+#app .article-copy-tool header .header-actions .n-button{white-space:nowrap}
 .article-copy-tool .editor-stacked .editor-field{--n-edit:var(--n-edit-stack)}
 .article-copy-tool .editor-field.editor-expanded{--n-edit:var(--n-edit-stack-expanded)}
 #app .article-copy-tool .editor-field.editor-compact .n-input.n-input--textarea{padding:var(--n-2)}
