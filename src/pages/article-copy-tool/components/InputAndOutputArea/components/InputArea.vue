@@ -13,8 +13,13 @@ watch(() => store.copy.inputText, () => {
 
 <template>
   <div class="input-area">
-    <TextInput placeholder="在此输入文本" v-model:value="store.copy.inputText" focus handle-selection/>
-    <InputFuncButtons/>
+    <TextInput placeholder="在此输入文本" v-model:value="store.copy.inputText" focus handle-selection>
+      <template #default="{ compact, expanded, toggleExpanded }">
+        <InputFuncButtons>
+          <n-button v-if="compact" size="large" :aria-expanded="expanded" :aria-label="expanded ? '收起输入框' : '展开输入框'" @click="toggleExpanded">{{ expanded ? '收起' : '展开' }}</n-button>
+        </InputFuncButtons>
+      </template>
+    </TextInput>
   </div>
 </template>
 

@@ -8,7 +8,7 @@ const store = useStore();
 </script>
 
 <template>
-  <n-space :vertical="!store.storage.copy.horizontalLayout" :wrap-item="false">
+  <n-space class="editor-layout" :class="{ 'editor-stacked': !store.storage.copy.horizontalLayout }" :vertical="!store.storage.copy.horizontalLayout" :wrap-item="false">
     <InputArea style="flex: 1"/>
     <OutputArea style="flex: 1" v-if="store.copy.outputText.length"/>
   </n-space>

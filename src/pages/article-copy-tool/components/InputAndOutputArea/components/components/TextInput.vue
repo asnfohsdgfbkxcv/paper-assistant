@@ -13,6 +13,18 @@ const valueLocal = computed<string>({
 });
 
 const innerInputArea = ref();
+const narrowScreen = window.matchMedia("(max-width: 839px)");
+const isNarrow = ref(narrowScreen.matches);
+const compact = computed(() => isNarrow.value || !store.storage.copy.horizontalLayout);
+const expanded = ref(false);
+function onScreenChange(event: MediaQueryListEvent) {
+  isNarrow.value = event.matches;
+}
+function toggleExpanded() {
+  innerInputArea.value?.$el?.querySelector('textarea')?.style.removeProperty('height');
+  expanded.value = !expanded.value;
+}
+
 
 function focus() {
   if (props.focus) innerInputArea?.value?.focus();
@@ -30,12 +42,14 @@ function getRangeString(_?: Event) {
 }
 
 onMounted(() => {
+  narrowScreen.addEventListener("change", onScreenChange);
   if (props.focus) focus();
   if (props.focus) window.addEventListener("focus", focusAfterComeBack);
   if (props.handleSelection) innerInputArea?.value?.$el?.addEventListener("select", getRangeString);
 });
 
 onBeforeUnmount(() => {
+  narrowScreen.removeEventListener("change", onScreenChange);
   if (props.focus) window.removeEventListener("focus", focusAfterComeBack);
   if (props.handleSelection) innerInputArea?.value?.$el?.removeEventListener("select", getRangeString);
 });
@@ -44,13 +58,18 @@ defineExpose({focus});
 </script>
 
 <template>
+  <div class="editor-field" :class="{ 'editor-compact': compact, 'editor-expanded': compact && expanded }">
   <n-input ref="innerInputArea"
            type="textarea"
            :show-count="true"
            :placeholder="placeholder"
            size="large"
-           :autosize="{minRows: 5}"
+           :autosize="compact ? false : {minRows: 5}"
+           :rows="5"
+           :resizable="false"
            v-model:value.lazy="valueLocal"/>
+  <slot :compact="compact" :expanded="expanded" :toggle-expanded="toggleExpanded"/>
+  </div>
 </template>
 
 <style scoped>
