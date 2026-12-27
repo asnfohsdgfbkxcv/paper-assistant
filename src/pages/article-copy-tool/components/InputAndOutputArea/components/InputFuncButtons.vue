@@ -37,6 +37,7 @@ const showOutputButton = computed(() => store.copy.inputText && (!store.storage.
       <n-button size="large" v-show="store.copy.inputText" @click="cutInputText()" type="warning">剪切</n-button>
       <n-button size="large" v-show="store.copy.inputText" @click="clearInputText()" color="#808080">清空</n-button>
       <n-button size="large" v-show="showOutputButton" @click="store.transformText()" type="success">输出</n-button>
+      <slot/>
     </n-space>
   </div>
 </template>
