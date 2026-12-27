@@ -7,7 +7,6 @@ import {darkTheme} from "naive-ui";
 import {computed} from "vue";
 import {useStore} from "./store/useStore";
 
-const projectUrl = "https://github.com/asnfohsdgfbkxcv/paper-assistant";
 const issuesUrl = "https://github.com/asnfohsdgfbkxcv/paper-assistant/issues";
 const bilibiliUrl = "https://www.bilibili.com/video/BV1ZG4y1N7oM/";
 const authorLine = "GitHub@laorange（原作者），GitHub@asnfohsdgfbkxcv（修改版）";
@@ -25,9 +24,8 @@ const theme = computed(() => store.storage.darkMode ? darkTheme : null);
           <ArticleCopyTool/>
         </main>
 
-        <CopyrightFooter :project-url="projectUrl" :version="packageJson.version"
+        <CopyrightFooter :version="packageJson.version"
                          :author="authorLine"
-                         repo-button-text="查看代码"
                          :bilibili-url="bilibiliUrl"
                          bilibili-text="原作者视频介绍">
           <div>本站为修改版。若您遇到问题或有好的建议😊欢迎在<a target="_blank" :href="issuesUrl">GitHub</a>留言
