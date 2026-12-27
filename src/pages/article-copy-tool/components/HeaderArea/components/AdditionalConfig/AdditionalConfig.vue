@@ -103,7 +103,7 @@ watch(
 </script>
 
 <template>
-  <n-space justify="center" align="center" wrap="wrap">
+  <n-space class="editor-settings" :wrap-item="false" justify="center" align="center" wrap="wrap">
     <n-space>
       <ConfigSwitchButton class="clear-input-when-leave-switch" label="自动清空输入" v-model:status="store.storage.copy.clearInputWhenLeave"/>
       <ConfigSwitchButton class="copy-output-when-leave-switch" label="自动复制输出" v-model:status="store.storage.copy.copyOutputWhenLeave"/>
