@@ -70,7 +70,7 @@ class ProjectInitiator {
 
     let n = notification.info({
       title: "版本更新",
-      content: `可点击"更新日志"来查看更新内容`,
+      content: `点击下方按钮查看更新内容`,
       description: `${this.previousStorage?.version} → ${packageJson.version}`,
       action: () => h(NButton, {
         type: "info", onClick: () => {

@@ -15,7 +15,7 @@ const valueLocal = computed<string>({
 const innerInputArea = ref();
 const narrowScreen = window.matchMedia("(max-width: 839px)");
 const isNarrow = ref(narrowScreen.matches);
-const compact = computed(() => isNarrow.value || !store.storage.copy.horizontalLayout);
+const compact = computed(() => isNarrow.value);
 const expanded = ref(false);
 function onScreenChange(event: MediaQueryListEvent) {
   isNarrow.value = event.matches;

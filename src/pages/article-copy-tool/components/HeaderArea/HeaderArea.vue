@@ -20,11 +20,11 @@ const store = useStore();
         <HelpButton/>
         <TextHandlerConfig/>
         <ThemeConfig/>
-        <UpdateLogDisplayUnit v-model:show="store.showUpdateLog"/>
         <AdditionalConfig/>
       </n-space>
       <SelectionReplace/>
     </n-space>
+    <UpdateLogDisplayUnit v-model:show="store.showUpdateLog"/>
   </header>
 </template>
 
