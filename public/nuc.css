@@ -24,7 +24,30 @@ body #app main{max-width:var(--n-max);margin:var(--n-gutter) auto;padding-inline
 #app .article-copy-tool .n-input .n-input__placeholder{color:var(--n-muted)}
 #app :is(.input-func-buttons,.output-func-buttons){margin-top:var(--n-3)}
 @media(min-width:840px){#app .article-copy-tool header{flex-direction:row;justify-content:space-between}#app .article-copy-tool header h1{flex-shrink:0}}
-@media(max-width:839px){.article-copy-tool>.n-space{flex-direction:column!important}.article-copy-tool header .n-space{justify-content:center}#app .article-copy-tool .n-input textarea{min-height:var(--n-edit)}}
+@media(max-width:839px){
+  .article-copy-tool>.n-space{flex-direction:column!important}
+  .article-copy-tool .editor-field{--n-edit:var(--n-edit-stack)}
+  #app .article-copy-tool header{padding:var(--n-2);margin-bottom:var(--n-2);gap:var(--n-2)}
+  #app .article-copy-tool header>.n-space{width:100%;gap:var(--n-2)!important}
+  #app .article-copy-tool header :is(.header-actions,.editor-settings){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--n-2)!important;width:100%}
+  #app .article-copy-tool header :is(.header-actions,.editor-settings)>.n-space{display:contents!important}
+  #app .article-copy-tool header :is(.header-actions,.editor-settings) .n-button{width:100%}
+  #app .article-copy-tool header :is(.header-actions,.editor-settings) .n-badge{width:100%}
+  #app :is(.input-func-buttons,.output-func-buttons) .n-space{gap:var(--n-2)!important}
+}
+@media(min-width:480px) and (max-width:839px){
+  #app .article-copy-tool header .header-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:600px) and (max-width:839px){
+  #app .article-copy-tool header :is(.header-actions,.editor-settings){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.article-copy-tool .editor-stacked .editor-field{--n-edit:var(--n-edit-stack)}
+.article-copy-tool .editor-field.editor-expanded{--n-edit:var(--n-edit-stack-expanded)}
+#app .article-copy-tool .editor-field.editor-compact .n-input.n-input--textarea{padding:var(--n-2)}
+#app .article-copy-tool .editor-field.editor-compact .n-input__textarea-el{height:var(--n-edit);min-height:var(--n-edit);resize:vertical}
+#app .article-copy-tool .editor-field.editor-compact .n-input__textarea{height:auto}
+#app .article-copy-tool .editor-field.editor-compact .n-input__textarea-mirror{display:none}
+
 #app .article-copy-tool .n-input .n-input__textarea,#app .article-copy-tool .n-input .n-input__textarea-mirror{min-height:var(--n-edit)!important}
 
 }
