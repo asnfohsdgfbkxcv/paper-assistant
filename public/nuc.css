@@ -6,19 +6,19 @@ body :is(button,select,a){touch-action:manipulation}
 @media(pointer:coarse){body :is(button:not(.n-base-close),select){min-height:var(--n-control)}}
 body,body.dark,#app .n-config-provider{background:var(--n-bg);color:var(--n-ink);font-family:var(--n-font)}
 body #app .n-button{--n-border-radius:var(--n-round)!important;min-height:var(--n-control);font-size:var(--n-caption);white-space:normal;max-width:100%}
-body #app :is(.n-button--primary-type,.n-button--success-type,.n-button--info-type){--n-color:var(--n-fill)!important;--n-color-hover:var(--n-accent)!important;--n-text-color:var(--n-on)!important;--n-border:none!important;--n-text-color-hover:var(--n-on)!important}
+body #app :is(.n-button--primary-type,.n-button--success-type,.n-button--info-type){--n-color:var(--n-fill)!important;--n-color-hover:var(--n-fill-hover)!important;--n-color-pressed:var(--n-fill-pressed)!important;--n-color-focus:var(--n-fill-hover)!important;--n-text-color:var(--n-on)!important;--n-border:none!important;--n-text-color-hover:var(--n-on)!important;--n-text-color-pressed:var(--n-on)!important;--n-text-color-focus:var(--n-on)!important}
 body #app .n-button.n-button--dashed,body #app .n-button.n-button--tertiary{background:var(--n-soft);color:var(--n-accent)}
-#app .n-button__border{border:var(--n-border)!important;border-radius:var(--n-round)}
+#app .n-button__border{border:var(--n-control-border)!important;border-radius:var(--n-round)}
 #app .n-card,.n-modal,.n-notification{border:var(--n-border);border-radius:var(--n-panel);background:var(--n-paper);color:var(--n-ink);overflow-wrap:anywhere}
 #app .n-space{gap:var(--n-3)!important}
-#app .n-slider{--n-fill-color:var(--n-fill)!important;--n-fill-color-hover:var(--n-accent)!important}
+#app .n-slider{--n-fill-color:var(--n-fill)!important;--n-fill-color-hover:var(--n-fill-hover)!important}
 #app .n-switch{--n-rail-color-active:var(--n-fill)!important}
 #app h1{font-size:var(--n-title);line-height:var(--n-lead);color:var(--n-ink)}
 body #app main{max-width:var(--n-max);margin:var(--n-gutter) auto;padding-inline:var(--n-gap)}
 .article-copy-tool header{background:var(--n-paper);border-radius:var(--n-panel);padding:var(--n-gap);margin-bottom:var(--n-gap);border:var(--n-border);gap:var(--n-3)}
 .article-copy-tool header h1{margin:0}
 .article-copy-tool :is(.input-area,.output-area){min-width:0}
-#app .article-copy-tool .n-input.n-input--textarea{border-radius:var(--n-panel);background:var(--n-paper);padding:var(--n-gap);--n-border:var(--n-border)!important;--n-border-focus:var(--n-focus)!important;--n-border-hover:var(--n-border)!important}
+#app .article-copy-tool .n-input.n-input--textarea{border-radius:var(--n-panel);background:var(--n-paper);padding:var(--n-gap);--n-border:var(--n-control-border)!important;--n-border-focus:var(--n-focus)!important;--n-border-hover:var(--n-border)!important}
 #app .article-copy-tool .n-input textarea,#app .article-copy-tool .n-input .n-input__placeholder{font-size:var(--n-text)!important;line-height:var(--n-lead)!important;text-align:left!important;overflow-wrap:anywhere}
 #app .article-copy-tool .n-input textarea{min-height:var(--n-edit)}
 #app .article-copy-tool .n-input .n-input__placeholder{color:var(--n-muted)}
@@ -27,4 +27,10 @@ body #app main{max-width:var(--n-max);margin:var(--n-gutter) auto;padding-inline
 @media(max-width:839px){.article-copy-tool>.n-space{flex-direction:column!important}.article-copy-tool header .n-space{justify-content:center}#app .article-copy-tool .n-input textarea{min-height:var(--n-edit)}}
 #app .article-copy-tool .n-input .n-input__textarea,#app .article-copy-tool .n-input .n-input__textarea-mirror{min-height:var(--n-edit)!important}
 
+}
+
+@media screen {
+body #app :is(.input-func-buttons,.output-func-buttons) .n-button--warning-type{--n-color:var(--n-warning-fill)!important;--n-color-hover:var(--n-warning-hover)!important;--n-color-focus:var(--n-warning-hover)!important;--n-color-pressed:var(--n-warning-hover)!important;--n-text-color:var(--n-on)!important;--n-text-color-hover:var(--n-on)!important;--n-text-color-focus:var(--n-on)!important;--n-text-color-pressed:var(--n-on)!important}
+body #app :is(.input-func-buttons,.output-func-buttons) .n-button--default-type{--n-color:var(--n-neutral-fill)!important;--n-color-hover:var(--n-neutral-hover)!important;--n-color-focus:var(--n-neutral-hover)!important;--n-color-pressed:var(--n-neutral-hover)!important;--n-text-color:var(--n-on)!important;--n-text-color-hover:var(--n-on)!important;--n-text-color-focus:var(--n-on)!important;--n-text-color-pressed:var(--n-on)!important}
+#app .n-badge .n-badge-sup{background:var(--n-fill);color:var(--n-on)}
 }
