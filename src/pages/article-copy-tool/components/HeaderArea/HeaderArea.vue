@@ -16,7 +16,7 @@ const store = useStore();
   <header>
     <h1>{{ title }}</h1>
     <n-space vertical>
-      <n-space wrap="wrap" justify="center">
+      <n-space class="header-actions" :wrap-item="false" wrap="wrap" justify="center">
         <n-space>
           <HelpButton/>
           <TextHandlerConfig/>
