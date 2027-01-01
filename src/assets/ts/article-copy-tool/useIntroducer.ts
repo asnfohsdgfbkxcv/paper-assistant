@@ -1,5 +1,4 @@
-// @ts-ignore
-import introJs from "intro.js";
+import {useMessage} from "naive-ui";
 import {textHandlers} from "./handlers";
 
 interface IntroStep {
@@ -10,7 +9,11 @@ interface IntroStep {
 }
 
 export default function useIntroducer() {
-    function introduceBySteps(steps: IntroStep[], options?: Object) {
+    const message = useMessage();
+    async function introduceBySteps(steps: IntroStep[], options?: Object) {
+        try {
+        // @ts-ignore
+        const [{default: introJs}] = await Promise.all([import("intro.js"), import("intro.js/introjs.css")]);
         introJs().setOptions({
             showBullets: true,
             keyboardNavigation: true,
@@ -23,6 +26,7 @@ export default function useIntroducer() {
             steps,
             ...(options ?? {}),
         }).start();
+        } catch {message.error("使用说明加载失败，请稍后重试。");}
     }
 
     function introduce(pioneerSteps: IntroStep[] = [], tailSteps: IntroStep[] = []) {

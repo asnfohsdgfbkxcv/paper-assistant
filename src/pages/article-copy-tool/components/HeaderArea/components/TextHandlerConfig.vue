@@ -1,11 +1,16 @@
 <script setup lang="ts">
 import {textHandlers, TextHandlerWithName} from "../../../../../assets/ts/article-copy-tool/handlers";
-import {ref, watch} from "vue";
+import {defineAsyncComponent, h, ref, watch} from "vue";
 import {useStore} from "../../../../../store/useStore";
-import Draggable from "vuedraggable";
 import {SettingsSharp, HelpCircle, MoveSharp} from "@vicons/ionicons5";
 import useIntroducer from "../../../../../assets/ts/article-copy-tool/useIntroducer";
 
+const Draggable = defineAsyncComponent({
+  loader: () => import("vuedraggable"),
+  delay: 100,
+  loadingComponent: {render: () => h("p", {role: "status"}, "正在加载功能设置…")},
+  errorComponent: {render: () => h("p", {role: "alert"}, "功能设置模块加载失败，请刷新页面重试。")},
+});
 const store = useStore();
 const {introduceTextHandler} = useIntroducer();
 

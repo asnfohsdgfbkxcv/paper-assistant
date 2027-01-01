@@ -20,6 +20,8 @@ watch(() => store.copy.inputText, () => {
         </InputFuncButtons>
       </template>
     </TextInput>
+    <p v-if="store.copy.conversionState === 'loading'" role="status">正在加载本地繁简转换模块…</p>
+    <p v-else-if="store.copy.conversionState === 'error'" role="alert">繁简转换模块加载失败，请重试输出或刷新页面。</p>
   </div>
 </template>
 

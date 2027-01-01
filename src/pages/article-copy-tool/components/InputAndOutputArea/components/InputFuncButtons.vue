@@ -16,18 +16,20 @@ async function copyInputText(info: string = "复制成功") {
 async function cutInputText() {
   let outputTextTemp = store.copy.outputText;
   await copyInputText("剪切成功");
+  store.cancelPendingTransform();
   store.copy.inputText = "";
   await nextTick(() => store.copy.outputText = outputTextTemp);
 }
 
 function clearInputText() {
   let outputTextTemp = store.copy.outputText;
+  store.cancelPendingTransform();
   store.copy.inputText = "";
   nextTick(() => store.copy.outputText = outputTextTemp);
 }
 
 // 大前提条件：输入框有值；"实时输出: 关" 或 "输出为空"时显示输出按钮
-const showOutputButton = computed(() => store.copy.inputText && (!store.storage.copy.autoOutput || !store.copy.outputText));
+const showOutputButton = computed(() => store.copy.inputText && (!store.storage.copy.autoOutput || !store.copy.outputText || store.copy.conversionState === "error"));
 </script>
 
 <template>
@@ -36,7 +38,7 @@ const showOutputButton = computed(() => store.copy.inputText && (!store.storage.
       <n-button size="large" v-show="store.copy.inputText" @click="copyInputText()" type="info">复制</n-button>
       <n-button size="large" v-show="store.copy.inputText" @click="cutInputText()" type="warning">剪切</n-button>
       <n-button size="large" v-show="store.copy.inputText" @click="clearInputText()" color="#808080">清空</n-button>
-      <n-button size="large" v-show="showOutputButton" @click="store.transformText()" type="success">输出</n-button>
+      <n-button size="large" v-show="showOutputButton" @click="store.transformText()" :loading="store.copy.conversionState === 'loading'" type="success">输出</n-button>
       <slot/>
     </n-space>
   </div>

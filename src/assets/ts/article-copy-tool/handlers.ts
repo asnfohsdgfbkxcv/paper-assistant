@@ -1,6 +1,18 @@
 // @ts-ignore
 import pangu from "pangu";
-import {Converter} from "opencc-js";
+// The large optional conversion dictionary must not block the default editor.
+let openCC: typeof import("opencc-js") | undefined;
+let openCCPromise: Promise<void> | undefined;
+export function chineseConversionLoaded() { return !!openCC; }
+export function loadChineseConversion(): Promise<void> {
+  if (openCC) return Promise.resolve();
+  if (!openCCPromise) openCCPromise = import("opencc-js").then(module => {openCC = module;}).catch(error => {openCCPromise = undefined; throw error;});
+  return openCCPromise;
+}
+export const chineseConversionHandlers = new Set([
+  "switchSimplifiedChineseToTraditionalChinese",
+  "switchTraditionalChineseToSimplifiedChinese",
+]);
 
 export interface TextHandler {
   activate: boolean,  // 默认是否启用
@@ -169,7 +181,7 @@ export const textHandlers: TextHandlers = {
     description: "将简体中文转换为繁体中文",
     activate: false,
     executor: (text: string) => {
-      const converter = Converter({from: "cn", to: "hk"});
+      const converter = openCC!.Converter({from: "cn", to: "hk"});
       return converter(text);
     },
   },
@@ -178,7 +190,7 @@ export const textHandlers: TextHandlers = {
     description: "将繁体中文转换为简体中文",
     activate: false,
     executor: (text: string) => {
-      const converter = Converter({from: "hk", to: "cn"});
+      const converter = openCC!.Converter({from: "hk", to: "cn"});
       return converter(text);
     },
   },

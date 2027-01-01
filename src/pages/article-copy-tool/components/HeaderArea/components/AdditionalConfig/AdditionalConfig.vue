@@ -41,7 +41,7 @@ function writeByExecCommand(text: string): boolean {
 }
 
 function copyOutputText(force = false) {
-  if (!store.storage.copy.copyOutputWhenLeave) return;
+  if (!store.storage.copy.copyOutputWhenLeave || store.copy.conversionState !== "idle") return;
   const text = store.copy.outputText;
   if (!text || (!force && text === lastCopied)) return;
 
@@ -63,7 +63,7 @@ function copyOutputText(force = false) {
 
 function onLeavePage() {
   copyOutputText(true);
-  if (store.storage.copy.clearInputWhenLeave) store.copy.inputText = "";
+  if (store.storage.copy.clearInputWhenLeave) { store.cancelPendingTransform(); store.copy.inputText = ""; }
 }
 
 function onVisibilityChange() {
